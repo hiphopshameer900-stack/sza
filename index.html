@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Can We Write Us Again?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <div class="scene active dark-scene" id="scene-1">
+    <div class="typing-container">
+      <p class="type-line" id="s1-t1">There are things I've tried to say to you…</p>
+      <p class="type-line" id="s1-t2">But every time I tried, I couldn't find the right words.</p>
+      <p class="type-line" id="s1-t3">So this time… I made you a little journey.</p>
+      <p class="type-line prompt" id="s1-t4">Come with me?</p>
+    </div>
+    <button class="btn btn-glow" id="btn-s1" style="display: none;" onclick="nextScene(2)">♡ Start</button>
+  </div>
+
+  <div class="scene" id="scene-2">
+    <p class="scene-tag">DAY 1 — HOW IT STARTED</p>
+    <p class="scene-sub">We didn't know where our story would take us.</p>
+    <div class="grid-memories">
+      <div class="memory-card" onclick="showModal('📸 First Photo', 'I didn\'t know this moment would become so important to me.')">📸 First Photo</div>
+      <div class="memory-card" onclick="showModal('💬 First Conversation', 'This was when our little world started becoming ours.')">💬 First Conversation</div>
+      <div class="memory-card" onclick="showModal('🎵 Our Song', 'A melody that still sounds like you.')">🎵 Our Song</div>
+      <div class="memory-card" onclick="showModal('😂 Funny Moment', 'When we laughed so hard our cheeks hurt.')">😂 Funny Moment</div>
+      <div class="memory-card" onclick="showModal('❤️ Special Moment', 'The quiet moment I realized how deeply I cared.')">❤️ Special Moment</div>
+      <div class="memory-card" onclick="showModal('🌙 Late-Night Memory', 'Talking until the rest of the world fell asleep.')">🌙 Late-Night Memory</div>
+    </div>
+    <button class="btn" onclick="nextScene(3)">Continue...</button>
+  </div>
+
+  <div class="scene" id="scene-3">
+    <div class="crack-overlay"></div>
+    <p class="scene-sub">“But somewhere along the way… I changed the story.”</p>
+    <div class="door-list">
+      <div class="door-item" onclick="showModal('MY WORDS', 'Words I said without thinking about how deeply they could hurt you.')">
+        <strong>🗣️ MY WORDS</strong>
+      </div>
+      <div class="door-item" onclick="showModal('MY LIES', 'Things I should have told you honestly.')">
+        <strong>🎭 MY LIES</strong>
+      </div>
+      <div class="door-item" onclick="showModal('MY ACTIONS', 'Things I did that made you lose your comfort and trust.')">
+        <strong>💔 MY ACTIONS</strong>
+      </div>
+    </div>
+    <p class="note-text">I know saying sorry cannot erase those moments. I understand why you became hurt, angry, and distant.</p>
+    <button class="btn" onclick="nextScene(4)">Understand Her Side...</button>
+  </div>
+
+  <div class="scene dark-scene" id="scene-4">
+    <div class="her-world">
+      <div class="avatar-alone">👧🏻</div>
+      <div class="silent-text" id="her-thought-box">...</div>
+      <p class="her-subtext" id="her-subtext"></p>
+    </div>
+    <button class="btn btn-secondary" id="btn-s4-next" style="display: none;" onclick="nextScene(5)">I Finally Understand</button>
+  </div>
+
+  <div class="scene" id="scene-5">
+    <div class="chairs-container">
+      <div class="chair-box active-chair" id="chair-me">
+        <span class="chair-icon">🪑</span>
+        <strong>ME</strong>
+      </div>
+      <div class="chair-box" id="chair-you">
+        <span class="chair-icon">🪑</span>
+        <strong>YOU</strong>
+      </div>
+    </div>
+    <p class="chair-question" id="chair-q">I wanted you to understand me... But did I understand you?</p>
+    <div class="chair-actions">
+      <button class="btn" id="btn-switch-chair" onclick="switchChairs()">Sit in "YOU" Chair</button>
+      <button class="btn" id="btn-s5-next" style="display: none;" onclick="nextScene(6)">My Commitment</button>
+    </div>
+  </div>
+
+  <div class="scene" id="scene-6">
+    <p class="scene-tag">EVERYDAY CHANGES</p>
+    <div class="box-items">
+      <div class="box-item"><strong>🤍 WHEN YOU'RE ANGRY:</strong> I'll listen instead of immediately fighting back.</div>
+      <div class="box-item"><strong>🫶 WHEN YOU'RE HURT:</strong> I'll try to understand instead of making you explain everything again.</div>
+      <div class="box-item"><strong>🗣️ WHEN SOMETHING IS WRONG:</strong> I'll talk honestly instead of hiding things.</div>
+      <div class="box-item"><strong>🌙 WHEN YOU NEED SPACE:</strong> I'll respect it instead of making you uncomfortable.</div>
+      <div class="box-item"><strong>❤️ WHEN WE DISAGREE:</strong> I'll remember that winning an argument isn't more important than protecting us.</div>
+    </div>
+    <p class="note-text">“I don't want to become perfect. I want to become better.”</p>
+    <button class="btn" onclick="nextScene(7)">The Us I Miss</button>
+  </div>
+
+  <div class="scene" id="scene-7">
+    <p class="scene-tag">THE MEMORY ROOM</p>
+    <div class="grid-memories">
+      <div class="memory-card" onclick="showModal('💬 Conversations', 'Our stupid, random conversations.')">💬 Stupid Chats</div>
+      <div class="memory-card" onclick="showModal('😂 Random Moments', 'Your random anger and cute expressions.')">😂 Cute Moments</div>
+      <div class="memory-card" onclick="showModal('😊 Easy Smiles', 'The moments you made me smile without even trying.')">😊 Easy Smiles</div>
+      <div class="memory-card" onclick="showModal('🔐 Inside Jokes', 'The little things only we understood.')">🔐 Inside Jokes</div>
+      <div class="memory-card" onclick="showModal('☕ Comfort', 'The deep comfort of simply talking to you.')">☕ Comfort</div>
+      <div class="memory-card" onclick="showModal('👤 My Person', 'The priceless feeling that I had my person.')">👤 My Person</div>
+    </div>
+    <p class="note-text">“I don't just miss having a girlfriend. I miss YOU. I miss us.”</p>
+    <button class="btn" onclick="nextScene(8)">Let's Build It Again</button>
+  </div>
+
+  <div class="scene" id="scene-8">
+    <div class="bridge-container">
+      <div class="side-label">WHAT HAPPENED</div>
+      <div class="bridge-path" id="bridge-path">
+        <span class="bridge-piece">HONESTY</span>
+        <span class="bridge-piece">TRUST</span>
+        <span class="bridge-piece">CARE</span>
+      </div>
+      <div class="side-label">WHAT WE CAN BUILD</div>
+    </div>
+    <p class="note-text">“I don't want us to return to exactly what we were. I want us to become something better.”</p>
+    <button class="btn btn-glow" onclick="buildBridge(this)">Build Together 🌉</button>
+    <button class="btn" id="btn-s8-next" style="display: none; margin-top: 10px;" onclick="nextScene(9)">One Last Thing...</button>
+  </div>
+
+  <div class="scene" id="scene-9">
+    <div class="letter-envelope" onclick="openLetter()">
+      <span>✉️ For Ammu</span>
+      <p style="font-size: 11px; color: #888; margin-top: 6px;">(Click to open letter)</p>
+    </div>
+    <button class="btn btn-glow" id="btn-s9-next" style="display: none; margin-top: 20px;" onclick="nextScene(10)">Open Final Chapter</button>
+  </div>
+
+  <div class="scene dark-scene" id="scene-10">
+    <div class="sky-background">
+      <div class="moon">🌙</div>
+    </div>
+    <h3 style="color: #fff; margin-bottom: 6px;">CHAPTER 5 — STARTING AGAIN</h3>
+    <p style="font-size: 13px; color: #aaa; margin-bottom: 16px;">“This page is waiting for us.”</p>
+
+    <div class="personal-ending" id="personal-ending" style="display: none;">
+      <p>“Same hearts. More understanding. More honesty. More care. More comfort. More love.”</p>
+      <br>
+      <p class="highlight-text">Come back to me, Ammu.</p>
+      <p>Let's find our smiles again. Let's make new memories. Let's make our little world again. This time… I'll take care of it.</p>
+      <p class="highlight-text">I love you. ❤️</p>
+      <br>
+      <button class="btn btn-glow" onclick="alert('Thank you for reading ❤️')">💗 START OUR NEW CHAPTER</button>
+    </div>
+
+    <button class="btn btn-glow" id="btn-start-again" onclick="triggerChapter5()">♡ LET'S START AGAIN</button>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h4 id="modal-title" style="margin-bottom: 8px;"></h4>
+      <p id="modal-body" style="font-size: 13px; color: #ccc; margin-bottom: 16px;"></p>
+      <button class="btn btn-secondary" style="padding: 6px 16px; font-size: 12px;" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
